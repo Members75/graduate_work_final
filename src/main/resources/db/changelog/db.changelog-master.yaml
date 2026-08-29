@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001_create_users_table.yaml
+  - include:
+      file: db/changelog/002_create_ads_table.yaml
+  - include:
+      file: db/changelog/003_create_comments_table.yaml
+  - include:
+      file: db/changelog/004_add_avatar_to_users.yaml
+  - include:
+      file: db/changelog/005_add_constraints.yaml
