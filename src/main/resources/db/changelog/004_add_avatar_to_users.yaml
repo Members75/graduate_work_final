@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-add-avatar-to-users
+      author: Maxim
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: avatar_path
+                  type: VARCHAR(255)
+      rollback:
+        - dropColumn:
+            tableName: users
+            columnName: avatar_path
