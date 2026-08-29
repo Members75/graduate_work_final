@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-add-ad-required-fields
+      author: Maxim
+      preConditions:
+        - tableExists:
+            tableName: ads
+      changes:
+        - addNotNullConstraint:
+            tableName: ads
+            columnName: description
+            columnDataType: TEXT
+        - addNotNullConstraint:
+            tableName: ads
+            columnName: created_at
+            columnDataType: TIMESTAMP
+      rollback:
+        - dropNotNullConstraint:
+            tableName: ads
+            columnName: description
+            columnDataType: TEXT
+        - dropNotNullConstraint:
+            tableName: ads
+            columnName: created_at
+            columnDataType: TIMESTAMP
